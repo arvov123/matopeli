@@ -1,0 +1,47 @@
+name: Julkaise matopeli
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Käännä Windows-binääri
+    runs-on: windows-latest
+
+    steps:
+      - name: Hae lähdekoodi
+        uses: actions/checkout@v4
+
+      - name: Asenna Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cargo-välimuisti
+        uses: Swatinem/rust-cache@v2
+
+      - name: Käännä release-tilassa
+        run: cargo build --release
+
+      - name: Nimeä tiedosto uudelleen
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/matopeli.exe dist/matopeli-windows-x64.exe
+
+      - name: Tallenna artefakti
+        uses: actions/upload-artifact@v4
+        with:
+          name: matopeli-windows-x64
+          path: dist/matopeli-windows-x64.exe
+
+      - name: Julkaise release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/matopeli-windows-x64.exe
+          generate_release_notes: true

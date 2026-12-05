@@ -2,6 +2,12 @@
 
 Klassinen matopeli [Rustilla](https://www.rust-lang.org/) ja [macroquad](https://macroquad.rs/)-pelikirjastolla.
 
+[![Julkaise matopeli](https://github.com/arvov123/matopeli/actions/workflows/release.yml/badge.svg)](https://github.com/arvov123/matopeli/actions/workflows/release.yml)
+
+## Lataa valmis peli
+
+Windowsille: [viimeisin julkaisu](https://github.com/arvov123/matopeli/releases/latest) → `matopeli-windows-x64.exe`.
+
 ## Ohjaus
 
 | Näppäin | Toiminto |
@@ -36,3 +42,16 @@ Valmis ohjelma löytyy polusta `target\release\matopeli.exe`.
 
 - Rust (asennettu `rustup`-työkalulla)
 - Windowsilla MSVC-työkaluketju (Visual Studio Build Tools) tai GNU-työkaluketju
+
+## Julkaiseminen
+
+Työnkulku `.github/workflows/release.yml` kääntää pelin ja liittää exe-tiedoston GitHub-julkaisuun, kun versionumero työnnetään tagina:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+## Lisenssi
+
+[MIT](LICENSE)
